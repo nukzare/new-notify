@@ -1,0 +1,23 @@
+name: Build NewNotify
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build rootless deb
+        uses: waruhachi/theos-action@v2
+        with:
+          commands: |
+            make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+
+      - name: Upload deb package
+        uses: actions/upload-artifact@v4
+        with:
+          name: NewNotify-deb
+          path: packages/*.deb
