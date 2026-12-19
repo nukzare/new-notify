@@ -1,0 +1,9 @@
+Package: com.shluzow.newnotify
+Name: NewNotify
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: iOS 26 Liquid Glass style for all iOS alerts, system popups, action sheets, and notification banners.
+Maintainer: shluzow
+Author: shluzow
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
